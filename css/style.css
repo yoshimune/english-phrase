@@ -1,0 +1,355 @@
+/* ================================================================= */
+/* style.css — 英語フレーズ暗記クイズ                                  */
+/* ================================================================= */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-border: #e0e4ec;
+  --color-primary: #3b6ef5;
+  --color-primary-hover: #2a5cde;
+  --color-text: #1a1d23;
+  --color-text-muted: #6b7280;
+  --color-correct: #16a34a;
+  --color-correct-bg: #dcfce7;
+  --color-incorrect: #dc2626;
+  --color-incorrect-bg: #fee2e2;
+  --color-progress: #3b6ef5;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+    Meiryo, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+/* ---- Container ---- */
+.container {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ---- Views ---- */
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---- App title ---- */
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ---- Group list ---- */
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.group-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.15s;
+}
+.group-option:hover {
+  background: var(--color-bg);
+}
+.group-option input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ---- Buttons ---- */
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  min-width: 160px;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+.btn-primary:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* ---- Progress bar ---- */
+.progress-bar-wrap {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--color-progress);
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.progress-text {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: -0.5rem;
+}
+
+/* ---- Card ---- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.quiz-japanese {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---- Input area ---- */
+.input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.answer-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.05rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.answer-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* ---- Feedback badge ---- */
+.feedback-badge {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+}
+
+.badge-correct {
+  color: var(--color-correct);
+  background: var(--color-correct-bg);
+}
+
+.badge-incorrect {
+  color: var(--color-incorrect);
+  background: var(--color-incorrect-bg);
+}
+
+/* ---- Feedback answers ---- */
+.feedback-answer {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.answer-correct-text {
+  color: var(--color-correct);
+}
+
+/* ---- Result ---- */
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.score-display {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.score-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.result-message {
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- Mistakes section ---- */
+.mistakes-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.mistakes-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-incorrect);
+  margin-bottom: 0.75rem;
+}
+
+.mistakes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mistake-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--color-bg);
+  border-radius: 6px;
+  border-left: 3px solid var(--color-incorrect);
+}
+
+.mistake-jp {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.mistake-correct {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-correct);
+}
+
+.mistake-yours {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.mistake-yours em {
+  font-style: normal;
+  color: var(--color-incorrect);
+}
+
+/* ---- Loading / Error ---- */
+.loading-msg,
+.error-msg {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+.error-msg {
+  color: var(--color-incorrect);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 400px) {
+  .app-title {
+    font-size: 1.3rem;
+  }
+  .quiz-japanese {
+    font-size: 1.25rem;
+  }
+  .score-number {
+    font-size: 2.5rem;
+  }
+}
