@@ -1,6 +1,6 @@
 /**
  * quiz.js
- * QuizManager class — manages quiz state, scoring, and answer checking.
+ * QuizManager class — manages quiz state for self-report memorization mode.
  */
 export class QuizManager {
   /**
@@ -13,8 +13,7 @@ export class QuizManager {
     );
     this._phrases = shuffle(filtered);
     this._index = 0;
-    this._score = 0;
-    this._mistakes = []; // { phrase, userAnswer }
+    this._results = []; // { phrase, remembered: boolean }
   }
 
   /** Total number of questions. */
@@ -34,30 +33,13 @@ export class QuizManager {
   }
 
   /**
-   * Checks the user's answer against the current phrase.
-   * Comparison is case-insensitive and trims surrounding whitespace.
-   * @param {string} input - User's typed answer.
-   * @returns {{ correct: boolean, expected: string, userAnswer: string }}
+   * Records the user's self-reported result and advances to the next question.
+   * @param {boolean} remembered - true if the user marked it as memorized.
    */
-  checkAnswer(input) {
+  recordResult(remembered) {
     const phrase = this.currentPhrase();
     if (!phrase) throw new Error('No current phrase');
-
-    const userAnswer = input.trim();
-    const expected = phrase.english.trim();
-    const correct = userAnswer.toLowerCase() === expected.toLowerCase();
-
-    if (correct) {
-      this._score++;
-    } else {
-      this._mistakes.push({ phrase, userAnswer });
-    }
-
-    return { correct, expected, userAnswer };
-  }
-
-  /** Advances to the next question. */
-  next() {
+    this._results.push({ phrase, remembered });
     this._index++;
   }
 
@@ -67,15 +49,11 @@ export class QuizManager {
   }
 
   /**
-   * Returns the final score info.
-   * @returns {{ score: number, total: number, mistakes: Array }}
+   * Returns the list of recorded results.
+   * @returns {Array<{ phrase: object, remembered: boolean }>}
    */
-  getScore() {
-    return {
-      score: this._score,
-      total: this.total,
-      mistakes: this._mistakes,
-    };
+  getResults() {
+    return this._results;
   }
 }
 

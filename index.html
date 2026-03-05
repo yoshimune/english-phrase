@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>英語フレーズ暗記クイズ</title>
+    <title>英語フレーズ暗記</title>
     <link rel="stylesheet" href="css/style.css" />
     <!-- PapaParse via CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -15,7 +15,7 @@
       <!-- View 1: グループ選択                                         -->
       <!-- ========================================================== -->
       <section id="view-group-select" class="view">
-        <h1 class="app-title">英語フレーズ暗記クイズ</h1>
+        <h1 class="app-title">英語フレーズ暗記</h1>
         <p class="subtitle">出題するグループを選んでください（複数選択可）</p>
 
         <div id="group-list" class="group-list">
@@ -44,22 +44,8 @@
           <p id="quiz-japanese" class="quiz-japanese"></p>
         </div>
 
-        <div class="input-area">
-          <label for="answer-input" class="input-label">英語フレーズを入力</label>
-          <input
-            type="text"
-            id="answer-input"
-            class="answer-input"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-            placeholder="English phrase..."
-          />
-        </div>
-
         <div class="actions">
-          <button id="btn-answer" class="btn btn-primary">回答する</button>
+          <button id="btn-confirm" class="btn btn-primary">確認</button>
         </div>
       </section>
 
@@ -72,25 +58,23 @@
         </div>
         <p id="feedback-progress" class="progress-text"></p>
 
-        <div id="feedback-badge" class="feedback-badge"></div>
-
         <div class="card">
           <p class="card-label">日本語</p>
           <p id="feedback-japanese" class="quiz-japanese"></p>
         </div>
 
-        <div class="card" id="user-answer-card">
-          <p class="card-label">あなたの回答</p>
-          <p id="feedback-user-answer" class="feedback-answer"></p>
-        </div>
-
         <div class="card card-answer">
-          <p class="card-label">正解</p>
+          <p class="card-label">英語フレーズ</p>
           <p id="feedback-correct-answer" class="feedback-answer answer-correct-text"></p>
         </div>
 
+        <div class="actions actions-judge">
+          <button id="btn-remembered" class="btn btn-success">覚えた</button>
+          <button id="btn-forgot" class="btn btn-danger">間違えた</button>
+        </div>
+
         <div class="actions">
-          <button id="btn-next" class="btn btn-primary">次の問題へ</button>
+          <button id="btn-show-result" class="btn btn-secondary">結果を見る</button>
         </div>
       </section>
 
@@ -98,18 +82,11 @@
       <!-- View 4: 結果                                                 -->
       <!-- ========================================================== -->
       <section id="view-result" class="view hidden">
-        <h2 class="result-title">クイズ完了！</h2>
+        <h2 class="result-title">結果</h2>
 
-        <div class="score-display">
-          <span id="result-score" class="score-number"></span>
-          <span class="score-label">正解</span>
-        </div>
-        <p id="result-message" class="result-message"></p>
+        <div id="result-summary" class="result-summary"></div>
 
-        <div id="mistakes-section" class="mistakes-section hidden">
-          <h3 class="mistakes-title">間違えたフレーズ</h3>
-          <ul id="mistakes-list" class="mistakes-list"></ul>
-        </div>
+        <ul id="results-list" class="results-list"></ul>
 
         <div class="actions">
           <button id="btn-restart" class="btn btn-primary">最初に戻る</button>

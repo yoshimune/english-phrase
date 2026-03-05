@@ -24,24 +24,20 @@ const els = {
   quizProgress: document.getElementById('quiz-progress'),
   progressBar: document.getElementById('progress-bar'),
   quizJapanese: document.getElementById('quiz-japanese'),
-  answerInput: document.getElementById('answer-input'),
-  btnAnswer: document.getElementById('btn-answer'),
+  btnConfirm: document.getElementById('btn-confirm'),
 
   // feedback
   feedbackProgress: document.getElementById('feedback-progress'),
   feedbackProgressBar: document.getElementById('feedback-progress-bar'),
-  feedbackBadge: document.getElementById('feedback-badge'),
   feedbackJapanese: document.getElementById('feedback-japanese'),
-  feedbackUserAnswer: document.getElementById('feedback-user-answer'),
-  feedbackUserAnswerCard: document.getElementById('user-answer-card'),
   feedbackCorrectAnswer: document.getElementById('feedback-correct-answer'),
-  btnNext: document.getElementById('btn-next'),
+  btnRemembered: document.getElementById('btn-remembered'),
+  btnForgot: document.getElementById('btn-forgot'),
+  btnShowResult: document.getElementById('btn-show-result'),
 
   // result
-  resultScore: document.getElementById('result-score'),
-  resultMessage: document.getElementById('result-message'),
-  mistakesSection: document.getElementById('mistakes-section'),
-  mistakesList: document.getElementById('mistakes-list'),
+  resultSummary: document.getElementById('result-summary'),
+  resultsList: document.getElementById('results-list'),
   btnRestart: document.getElementById('btn-restart'),
 };
 
@@ -50,7 +46,6 @@ const els = {
 // ------------------------------------------------------------------ //
 let allPhrases = [];
 let quiz = null;
-let lastResult = null; // result of checkAnswer for current question
 
 // ------------------------------------------------------------------ //
 //  View switcher
@@ -124,16 +119,7 @@ function showQuizQuestion() {
   els.quizProgress.textContent = `${num} / ${total}`;
   setProgressBar(els.progressBar, num - 1, total);
 
-  els.answerInput.value = '';
-  els.answerInput.focus();
-}
-
-function submitAnswer() {
-  const input = els.answerInput.value;
-  if (input.trim() === '') return;
-
-  lastResult = quiz.checkAnswer(input);
-  showFeedback();
+  els.btnConfirm.focus();
 }
 
 // ------------------------------------------------------------------ //
@@ -148,27 +134,14 @@ function showFeedback() {
   setProgressBar(els.feedbackProgressBar, num - 1, total);
 
   els.feedbackJapanese.textContent = phrase.japanese;
-  els.feedbackCorrectAnswer.textContent = lastResult.expected;
-  els.feedbackUserAnswer.textContent = lastResult.userAnswer || '（未入力）';
-
-  if (lastResult.correct) {
-    els.feedbackBadge.textContent = '正解！';
-    els.feedbackBadge.className = 'feedback-badge badge-correct';
-    els.feedbackUserAnswerCard.classList.add('hidden');
-  } else {
-    els.feedbackBadge.textContent = '不正解';
-    els.feedbackBadge.className = 'feedback-badge badge-incorrect';
-    els.feedbackUserAnswerCard.classList.remove('hidden');
-  }
-
-  els.btnNext.textContent = quiz.questionNumber < quiz.total ? '次の問題へ' : '結果を見る';
+  els.feedbackCorrectAnswer.textContent = phrase.english;
 
   showView('feedback');
-  els.btnNext.focus();
+  els.btnRemembered.focus();
 }
 
-function advanceToNext() {
-  quiz.next();
+function recordAndAdvance(remembered) {
+  quiz.recordResult(remembered);
   if (quiz.isFinished()) {
     showResult();
   } else {
@@ -181,39 +154,32 @@ function advanceToNext() {
 //  Result view
 // ------------------------------------------------------------------ //
 function showResult() {
-  const { score, total, mistakes } = quiz.getScore();
+  const results = quiz.getResults();
+  const total = results.length;
+  const rememberedCount = results.filter((r) => r.remembered).length;
+  const forgotCount = total - rememberedCount;
 
-  els.resultScore.textContent = `${score} / ${total}`;
-  const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-  els.resultMessage.textContent = resultMessage(pct);
+  els.resultSummary.innerHTML = `
+    <span class="summary-item summary-remembered">覚えた <strong>${rememberedCount}</strong></span>
+    <span class="summary-sep">/</span>
+    <span class="summary-item summary-forgot">間違えた <strong>${forgotCount}</strong></span>
+    <span class="summary-sep">/</span>
+    <span class="summary-item">合計 <strong>${total}</strong></span>
+  `;
 
-  // mistakes list
-  if (mistakes.length === 0) {
-    els.mistakesSection.classList.add('hidden');
-  } else {
-    els.mistakesSection.classList.remove('hidden');
-    els.mistakesList.innerHTML = '';
-    mistakes.forEach(({ phrase, userAnswer }) => {
-      const li = document.createElement('li');
-      li.className = 'mistake-item';
-      li.innerHTML = `
-        <span class="mistake-jp">${escHtml(phrase.japanese)}</span>
-        <span class="mistake-correct">${escHtml(phrase.english)}</span>
-        <span class="mistake-yours">あなたの回答: <em>${escHtml(userAnswer || '（未入力）')}</em></span>
-      `;
-      els.mistakesList.appendChild(li);
-    });
-  }
+  els.resultsList.innerHTML = '';
+  results.forEach(({ phrase, remembered }) => {
+    const li = document.createElement('li');
+    li.className = `result-item ${remembered ? 'result-remembered' : 'result-forgot'}`;
+    li.innerHTML = `
+      <span class="result-badge">${remembered ? '覚えた' : '間違えた'}</span>
+      <span class="result-jp">${escHtml(phrase.japanese)}</span>
+      <span class="result-en">${escHtml(phrase.english)}</span>
+    `;
+    els.resultsList.appendChild(li);
+  });
 
   showView('result');
-}
-
-function resultMessage(pct) {
-  if (pct === 100) return '🎉 パーフェクト！素晴らしいです！';
-  if (pct >= 80) return '素晴らしい出来です！';
-  if (pct >= 60) return 'よく頑張りました！';
-  if (pct >= 40) return 'もう少しで上達しますよ！';
-  return '復習して再挑戦しましょう！';
 }
 
 // ------------------------------------------------------------------ //
@@ -237,20 +203,15 @@ function escHtml(str) {
 // ------------------------------------------------------------------ //
 els.btnStart.addEventListener('click', startQuiz);
 
-els.btnAnswer.addEventListener('click', submitAnswer);
+els.btnConfirm.addEventListener('click', showFeedback);
 
-els.answerInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    submitAnswer();
-  }
-});
+els.btnRemembered.addEventListener('click', () => recordAndAdvance(true));
+els.btnForgot.addEventListener('click', () => recordAndAdvance(false));
 
-els.btnNext.addEventListener('click', advanceToNext);
+els.btnShowResult.addEventListener('click', showResult);
 
 els.btnRestart.addEventListener('click', () => {
   quiz = null;
-  lastResult = null;
   showView('groupSelect');
 });
 
