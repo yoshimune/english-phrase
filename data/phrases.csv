@@ -141,3 +141,28 @@ GDC,シャドウにレイトレーシングを使いたいです,I want to use r
 便利語彙,国際会議に出席することは、ネットワークを築くための貴重な経験です。,Attending international conferences is a valuable experience for networking.
 便利語彙,市内の歴史ある神社は、間違いなく一度は訪れる価値があります。,The historical shrines in the city are definitely worth visiting at least once.
 便利語彙,彼の高度な物理学の知識は本当に素晴らしいです。,His knowledge of advanced physics is truly impressive.
+GDC_2026-11-28,日本でグラフィックスエンジニアをしています。,I’m a graphics engineer in Japan.
+GDC_2026-11-28,レンダリングの最適化に注力しています。,I focus on rendering optimization.
+GDC_2026-11-28,レンダリングや3Dシーンについて話したいです。,I want to talk about rendering and 3D scenes.
+GDC_2026-11-28,一番の課題はハイポリゴンなシーンのレンダリングです。,My biggest challenge is rendering high-poly scenes.
+GDC_2026-11-28,ゲーム開発では実行時のパフォーマンスを優先します。,"In game development, I prioritize runtime performance."
+GDC_2026-11-28,普段はメモリ使用量を重視しています。,I usually focus on the memory footprint.
+GDC_2026-11-28,技術的な詳細を英語で説明するのは難しいです。,It’s hard for me to explain technical details in English.
+GDC_2026-11-28,すみません、英語で説明するのが難しいので見せますね。,"Sorry, it’s hard to explain in English, so let me show you."
+GDC_2026-11-28,見た目の精細さとパフォーマンスのトレードオフです。,It’s a trade-off between visual fidelity and performance.
+GDC_2026-11-28,一番のボトルネック／課題は何ですか？,What’s your biggest bottleneck / challenge?
+GDC_2026-11-28,[〜]にはどう対処しますか？ / [〜]にはどう取り組みますか？,How do you handle [〜]? / How do you tackle [〜]?
+GDC_2026-11-28,普段は[A]と[B]のどちらを優先しますか？,Do you typically lead with [A] or [B]?
+GDC_2026-11-28,どのエンジン／プロファイリングツールを使っていますか？,What engine / profiling tools are you using?
+GDC_2026-11-28,描画の精細さ／ジオメトリの精細さ・密度,visual fidelity / geometric fidelity
+GDC_2026-11-28,実行時のパフォーマンス／フレーム時間／フレームレート,runtime performance / frame time / framerate
+GDC_2026-11-28,メモリ使用量／VRAMの予算,memory footprint / VRAM budget
+GDC_2026-11-28,ドローコール／オクルージョンカリング／LOD（詳細度）,draw calls / occlusion culling / LOD (Level of Detail)
+GDC_2026-11-28,ヒッチング／スタッタリング（カクつき）,hitching / stuttering
+GDC_2026-11-28,[A]と[B]のトレードオフです。,It’s a trade-off between [A] and [B].
+GDC_2026-11-28,要するに… / 手短に言うと…,"Basically, ... / In short, ..."
+GDC_2026-11-28,主な問題は…です / 厄介なところは…です,The main issue is... / The tricky part is...
+GDC_2026-11-28,これをもう一歩進めると…,"Take [this] a step further, ..."
+GDC_2026-11-28,すみません、もう一度言ってもらえますか？,"Sorry, could you say that again?"
+GDC_2026-11-28,もう少しゆっくり話してもらえますか？,Could you speak a little more slowly?
+GDC_2026-11-28,「[聞き取れた単語]」とはどういう意味ですか？,What do you mean by “[聞き取れた単語]”?
